@@ -21,10 +21,17 @@ async function get(path) {
 async function load() {
   if (from) return ['main.js', 'origs.json', 'sim-data.json'].map(f => fs.readFileSync(`${from}/${f}`, 'utf8'));
   const html = await get('/');
-  const main = /src="(\/assets\/index-[\w-]+\.js)"/.exec(html)?.[1];
   const v = /name="orig-v" content="(\w+)"/.exec(html)?.[1];
-  if (!main || !v) throw new Error('首頁格式變了，找不到主程式或資料版本');
-  return Promise.all([get(main), get('/orig/assets/origs.json'), get(`/orig/o-${v}/data/sim-data.json`)]);
+  // 程式拆成多個檔案：從首頁開始，連同互相引用的檔案全部讀進來
+  const js = new Map(), scan = t => [...t.matchAll(/(?:\/?assets|\.)\/([\w.-]+\.js)\b/g)].map(m => m[1]);
+  for (let todo = scan(html); todo.length;) {
+    const names = [...new Set(todo)].filter(n => !js.has(n));
+    const texts = await Promise.all(names.map(n => get('/assets/' + n)));
+    names.forEach((n, i) => js.set(n, texts[i]));
+    todo = texts.flatMap(scan).filter(n => !js.has(n));
+  }
+  if (!js.size || !v) throw new Error('首頁格式變了，找不到主程式或資料版本');
+  return Promise.all([[...js.values()].join('\n'), get('/orig/assets/origs.json'), get(`/orig/o-${v}/data/sim-data.json`)]);
 }
 
 // 只用正規式讀字串，不執行網站的程式碼

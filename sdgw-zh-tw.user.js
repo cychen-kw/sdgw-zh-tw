@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SDGW 繁體中文
 // @namespace    sdgw-zh-tw
-// @version      1.0.4
+// @version      1.0.5
 // @description  將 SDGW 網頁版的英文介面換成繁體中文（鋼彈名稱採台灣譯名）
 // @match        https://sd.yongpu.net/*
 // @license      MIT
@@ -4625,6 +4625,36 @@
     "Your reported conduct was confirmed and you received a warning. Total {1} strike(s) (suspension every 3). Reason: {2}. Suspended for {3} day(s).": "你被檢舉的行為已判定成立，因此受到警告。累計違規 {1} 次（每 3 次停權）。原因：{2}。停權 {3} 天。",
     "Your reported conduct was confirmed and you received a warning. Total {1} strike(s) (suspension every 3). Reason: {2}": "你被檢舉的行為已判定成立，因此受到警告。累計違規 {1} 次（每 3 次停權）。原因：{2}",
     "Your reported conduct was confirmed and you received a warning. Total {1} strike(s) (suspension every 3). Reason: {2}{3}": "你被檢舉的行為已判定成立，因此受到警告。累計違規 {1} 次（每 3 次停權）。原因：{2}{3}",
+    // ── 2026-12-28 改版新增（1.0.5） ──
+    " AFK share": " 掛機份額",
+    "R1/2/3 ranged hits: {0}% chance for {1}% damage": "射擊武器 1·2·3 命中時有 {0}% 機率造成 {1}% 傷害",
+    "Auto equip": "自動裝備",
+    "Equipped {0} recommended parts": "已裝備 {0} 個推薦零件",
+    "Manual purge": "手動解除裝甲",
+    "In Change unit, select Manual purge under All forms to find units that can purge and return in practice.": "在「更換我的機體」中，將「所有形態」改為「手動解除裝甲」，就只會顯示練習時可以解除裝甲並復原的機體。",
+    "Purge return": "裝甲復原",
+    "With Purge return on, tap Transform again to return to your original form after purging.": "開啟「裝甲復原」後，解除裝甲時再按一次變形按鈕，即可回到原本的形態。",
+    "With Purge return on, press Transform ({0}) again to return to your original form after purging.": "開啟「裝甲復原」後，解除裝甲時再按一次變形鍵（{0}），即可回到原本的形態。",
+    "With Purge return on, manual purge units can switch regardless of HP and ammo. The usual cooldown and restrictions during attacks and hit stun still apply.": "開啟「裝甲復原」後，可手動解除裝甲的機體不受 HP 與彈藥限制，隨時能切換。變形冷卻時間，以及攻擊中、受擊中的限制仍然有效。",
+    "Reset current run": "重置目前測量",
+    "Use Reset current run in Test records · Compare to measure again without saving. Position, HP, ammo, reload progress and boost stay the same.": "在「測試紀錄 · 比較」按「重置目前測量」，不必儲存就能重新測量。位置、HP、彈藥、裝填進度與推進器都會維持不變。",
+    "Only the previous run is kept temporarily. Choose Save previous before resetting again to keep it.": "只會暫時保留上一次的結果。若要留存，請在下次重置前按「儲存上次結果」。",
+    "Reset replaces the unsaved previous run.": "重置後，尚未儲存的上次結果會消失。",
+    "Crosshair size": "準星大小",
+    "Crosshair preview": "準星預覽",
+    "On target": "對準目標",
+    "Decrease by 5%": "縮小 5%",
+    "Increase by 5%": "放大 5%",
+    "Reset 100%": "重設為 100%",
+    "Storage unavailable. Applies to this match only.": "無法儲存，僅套用於這一場。",
+    "Adjust crosshair size from 50% to 200% in 5% steps. The size applies to online matches, bot matches and practice in this browser.": "準星大小可在 50% 到 200% 之間，以 5% 為單位調整。在同一個瀏覽器中，線上對戰、電腦對戰與練習模式都會套用。",
+    "Preview normal, on-target and sniper sights in practice. Hit detection, lock-on range and sniper magnification are unchanged.": "練習時可以預覽一般、對準目標與狙擊的準星。命中判定、鎖定距離與狙擊倍率不會改變。",
+    "kind must be empty, free or gloss": "kind 必須是空白、free 或 gloss",
+    "kind must be free or gloss": "kind 必須是 free 或 gloss",
+    "Dev coins must be 1 to 1,000": "開發用金幣必須為 1 到 1,000",
+    "Parts materials converted": "零件材料折算",
+    "Admin accounts cannot be suspended": "無法停權管理員帳號",
+    "GN 배틀 블레이드 투척": "GN戰鬥刃投擲",
     // ── 自動戰鬥按鈕（原文是一段 HTML，拆開列） ──
     "Auto battle on": "自動戰鬥中",
     "Auto battle": "自動戰鬥",
