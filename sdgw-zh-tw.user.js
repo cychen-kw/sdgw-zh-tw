@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SDGW 繁體中文
 // @namespace    sdgw-zh-tw
-// @version      1.0.5
+// @version      1.0.6
 // @description  將 SDGW 網頁版的英文介面換成繁體中文（鋼彈名稱採台灣譯名）
 // @match        https://sd.yongpu.net/*
 // @license      MIT
@@ -4655,6 +4655,18 @@
     "Parts materials converted": "零件材料折算",
     "Admin accounts cannot be suspended": "無法停權管理員帳號",
     "GN 배틀 블레이드 투척": "GN戰鬥刃投擲",
+    // ── 2026-12-30 新增（1.0.6） ──
+    "Map changed. You are no longer ready": "地圖已變更，準備狀態已取消",
+    "Unit hiding turned off. You are no longer ready": "隱藏機體已關閉，準備狀態已取消",
+    "HP bar": "HP 條",
+    "Separate HP bar": "獨立顯示 HP 條",
+    "Compact weapons": "精簡武器欄",
+    "Transform ready": "可變形",
+    "Transform locked": "無法變形",
+    "Purge ready": "可解除裝甲",
+    "Purge locked": "無法解除裝甲",
+    "Room options": "房間設定",
+    "{1} is still viewing results": "{1} 仍在結算畫面",
     // ── 自動戰鬥按鈕（原文是一段 HTML，拆開列） ──
     "Auto battle on": "自動戰鬥中",
     "Auto battle": "自動戰鬥",

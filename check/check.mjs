@@ -31,7 +31,10 @@ async function load() {
     todo = texts.flatMap(scan).filter(n => !js.has(n));
   }
   if (!js.size || !v) throw new Error('首頁格式變了，找不到主程式或資料版本');
-  return Promise.all([[...js.values()].join('\n'), get('/orig/assets/origs.json'), get(`/orig/o-${v}/data/sim-data.json`)]);
+  // 資料檔被網站擋下（403）時只比對介面文字，不重試也不繞過
+  const data = await Promise.all([get('/orig/assets/origs.json'), get(`/orig/o-${v}/data/sim-data.json`)])
+    .catch(e => { if (/HTTP 403$/.test(e.message)) return []; throw e; });
+  return [[...js.values()].join('\n'), ...data];
 }
 
 // 只用正規式讀字串，不執行網站的程式碼
@@ -48,7 +51,11 @@ function uiStrings(js) {
 }
 
 // 每個項目 → 英文介面上實際顯示的文字（沒有英文就是韓文）
-function collect([js, origsText, simText]) {
+function collect([js, origsText, simText], old) {
+  if (!simText) { // 其餘項目沿用基準，才不會被當成移除，--save 也不會弄丟
+    if (!old) throw new Error('資料檔被擋（403），而且沒有基準可以沿用');
+    return { ...Object.fromEntries(Object.entries(old.texts).filter(([k]) => !k.startsWith('ui:'))), ...uiStrings(js) };
+  }
   const o = JSON.parse(origsText), O = JSON.parse(simText).SimConfig.original, out = uiStrings(js);
   const plain = s => s.replace(/\s*\(커스텀\s*\d+\)/g, '');
   for (const [i, ko] of Object.entries(o.names)) out['machine:' + o.machines[i]] = plain(o.namesEn[i] ?? ko);
@@ -77,14 +84,15 @@ const { DICT, tr } = globalThis.X;
 const keys = new Set(Object.keys(DICT).map(k => k.trim()));
 const missing = (k, s) => k.startsWith('ui:') ? !keys.has(s) : HANGUL.test(tr(s)) || (/[A-Za-z]{2,}/.test(s) && tr(s) === s);
 
-const now = collect(await load());
 const old = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : null;
+const loaded = await load();
+const now = collect(loaded, old);
 const count = o => Object.keys(o).reduce((c, k) => (c[k.split(':')[0]] = (c[k.split(':')[0]] ?? 0) + 1, c), {});
 const counts = count(now);
 if (old) for (const [t, n] of Object.entries(count(old.texts))) if ((counts[t] ?? 0) < n * 0.8) throw new Error(`${t} 從 ${n} 筆變成 ${counts[t] ?? 0} 筆，網站格式可能變了，不更新基準`);
 
 const known = new Set(old?.known ?? []);
-const report = { counts, added: [], koreanToEnglish: [], changed: [], removed: [], untranslated: [] };
+const report = { notChecked: loaded[2] ? [] : ['machine', 'weapon', 'form', 'skill'], counts, added: [], koreanToEnglish: [], changed: [], removed: [], untranslated: [] };
 for (const [k, s] of Object.entries(now)) {
   const was = old?.texts[k];
   if (old && was === undefined) report.added.push({ id: k, text: s, zh: missing(k, s) ? null : tr(s) });
