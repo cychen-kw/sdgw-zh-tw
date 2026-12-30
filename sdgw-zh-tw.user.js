@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SDGW 繁體中文
 // @namespace    sdgw-zh-tw
-// @version      1.0.6
+// @version      1.0.7
 // @description  將 SDGW 網頁版的英文介面換成繁體中文（鋼彈名稱採台灣譯名）
 // @match        https://sd.yongpu.net/*
 // @license      MIT
@@ -183,7 +183,7 @@
     "Message": "訊息",
     " days": " 天",
     "streak": "連續簽到",
-    "Balance": "目前餘額",
+    "Balance": "平衡", // 機體屬性；金幣紀錄視窗裡的 Balance 是餘額，見 isCoinBalance
     "Transactions": "交易紀錄",
     "Change": "變動",
     "Balance after": "交易後餘額",
@@ -4667,6 +4667,10 @@
     "Purge locked": "無法解除裝甲",
     "Room options": "房間設定",
     "{1} is still viewing results": "{1} 仍在結算畫面",
+    // ── 1.0.7 ──
+    "All ({0})": "全部（{0}）",
+    "Owned ({0})": "持有（{0}）",
+    "Source · {0}": "取得來源 · {0}",
     // ── 自動戰鬥按鈕（原文是一段 HTML，拆開列） ──
     "Auto battle on": "自動戰鬥中",
     "Auto battle": "自動戰鬥",
@@ -4704,6 +4708,7 @@
   // Space 同時是地圖分類（宇宙）和按鍵名稱，只在地圖分類的位置翻譯
   const MAP_GROUPS = /^(?:Small|Medium|Large|Underwater|Space)(?: · (?:Small|Medium|Large|Underwater|Space))+$/;
   const isMapGroup = n => n.data.trim() === 'Space' && n.parentElement?.matches('label > .l') && n.parentElement.previousElementSibling?.type === 'checkbox';
+  const isCoinBalance = n => n.data.trim() === 'Balance' && n.parentElement?.closest('.ledger');
 
   // 技能說明是「效果, 效果 · 效果（換行）…」串成的一句。原文本身也可能含逗號，所以從最長的片段開始比對
   const SEP = /(, | · |·|\n)/;
@@ -4794,6 +4799,20 @@
     return out;
   }
 
+  // 機體搜尋是拿遊戲內部的英文／韓文名和輸入的字比對（String.includes），打中文時再用譯名比一次。
+  // 名稱會先被去掉空白或標點；練習模式還會用 | 串起多個名稱
+  const HAN = /[\u4e00-\u9fff]/;
+  const bare = s => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  const names = new Map();
+  for (const [en, zh] of Object.entries(exact)) names.set(bare(en), (names.get(bare(en)) ?? '') + '|' + bare(zh)); // 只差標點的名稱（EXIA、EXIA’）並存
+  const includes = String.prototype.includes;
+  String.prototype.includes = function (q, pos) {
+    if (includes.call(this, q, pos)) return true;
+    if (typeof q !== 'string' || !HAN.test(q)) return false;
+    const k = bare(q);
+    return this.split('|').some(s => includes.call(names.get(bare(s)) ?? '', k));
+  };
+
   function fixAttrs(el) {
     for (const a of ATTRS) {
       const o = el.getAttribute(a);
@@ -4804,7 +4823,7 @@
   }
   function fix(n) {
     if (n.nodeType === 3) {
-      const v = isMapGroup(n) ? '宇宙' : tr(n.data);
+      const v = isMapGroup(n) ? '宇宙' : isCoinBalance(n) ? '目前餘額' : tr(n.data);
       if (v !== n.data) n.data = v;
     } else if (n.nodeType === 1 && !n.matches(SKIP)) {
       fixAttrs(n);
