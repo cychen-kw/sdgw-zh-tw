@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SDGW 繁體中文
 // @namespace    sdgw-zh-tw
-// @version      1.0.8
+// @version      1.0.9
 // @description  將 SDGW 網頁版的英文介面換成繁體中文（鋼彈名稱採台灣譯名）
 // @match        https://sd.yongpu.net/*
 // @license      MIT
@@ -4752,6 +4752,18 @@
     "GN Missile Container (Mine)": "GN飛彈貨櫃（地雷）",
     "화승총": "火繩槍",
     "Trans-Am (Cherudim Saga)": "TRANS-AM（七槍型智天使鋼彈）",
+    "Can't open the 3D view. Turn on graphics (hardware) acceleration in your browser settings.": "無法開啟 3D 畫面，請在瀏覽器設定中開啟圖形（硬體）加速。",
+    "Forced transform": "強制變形",
+    "Stacked scoreboard": "計分板上下排列",
+    "Snap to grid": "對齊格線",
+    "Critical snipes, 1.2x ranged reload speed while aiming": "狙擊必定爆擊，瞄準時射擊武器裝填速度 1.2 倍",
+    "Admins must log in at YONGPU HUB, then enter the game from there": "管理員須先在 YONGPU HUB 登入，再從那裡進入遊戲",
+    "Room closed (host was idle)": "房間已關閉（房主閒置過久）",
+    "{1} must pick a unit again": "{1} 必須重新選擇機體",
+    "Compensation for recalled units: {1}": "機體回收補償：{1}",
+    "CHERUDIM GUNDAM SAGA (GBF)": "七槍型智天使鋼彈（GBF）",
+    "GN Assault Carbine": "GN突擊卡賓槍",
+    "GN Missile Pod": "GN飛彈莢艙",
     // ── 自動戰鬥按鈕（原文是一段 HTML，拆開列） ──
     "Auto battle on": "自動戰鬥中",
     "Auto battle": "自動戰鬥",
